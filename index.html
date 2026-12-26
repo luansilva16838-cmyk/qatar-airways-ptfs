@@ -4,9 +4,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Qatar Airways PTFS</title>
+<title>Qatar Airways PTFS - Inscrições</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
 <style>
+* { box-sizing: border-box; }
+
 body {
   margin: 0;
   font-family: Arial, sans-serif;
@@ -17,12 +21,11 @@ body {
 header {
   background: #5c0635;
   color: white;
-  padding: 30px 15px;
   text-align: center;
+  padding: 28px;
 }
 
 header h1 {
-  margin: 0;
   letter-spacing: 2px;
 }
 
@@ -39,6 +42,7 @@ main {
   padding: 25px;
   background: white;
   border-radius: 12px;
+  box-shadow: 0 3px 15px #0002;
 }
 
 label {
@@ -49,30 +53,45 @@ label {
 
 input, textarea, select {
   width: 100%;
-  box-sizing: border-box;
   padding: 12px;
   margin-top: 8px;
   border: 1px solid #ccc;
   border-radius: 7px;
+  font-size: 15px;
+}
+
+textarea {
+  resize: vertical;
 }
 
 button {
   width: 100%;
   padding: 15px;
   margin-top: 25px;
-  border: none;
-  border-radius: 7px;
   background: #5c0635;
   color: white;
+  border: none;
+  border-radius: 7px;
   font-weight: bold;
   font-size: 16px;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+}
+
+#status {
+  text-align: center;
+  font-weight: bold;
+  margin-top: 18px;
 }
 
 footer {
   background: #5c0635;
   color: white;
-  padding: 20px;
   text-align: center;
+  padding: 20px;
 }
 </style>
 </head>
@@ -86,29 +105,30 @@ footer {
 
 <section class="banner">
 <h2>Faça parte da nossa companhia!</h2>
-<p>Inscrições abertas para novos tripulantes.</p>
+<p>Venha fazer parte da nossa tripulação!</p>
 </section>
 
 <main>
+
 <h2>Formulário de inscrição</h2>
 
 <form id="inscricao">
 
 <label>Nome de usuário do Roblox</label>
-<input id="usuario" required>
+<input name="usuario" required maxlength="50">
 
 <label>Por que você quer entrar?</label>
-<textarea id="motivo" required></textarea>
+<textarea name="motivo" required></textarea>
 
 <label>O que você faria se fosse um ADM?</label>
-<textarea id="adm" required></textarea>
+<textarea name="adm" required></textarea>
 
 <label>Escreva o que você quer fazer</label>
-<textarea id="planos" required></textarea>
+<textarea name="planos" required></textarea>
 
 <label>Escolha seu cargo:</label>
-<select id="cargo" required>
-<option value="">Escolha seu cargo</option>
+<select name="cargo" required>
+<option value="">Selecione seu cargo</option>
 <option>Piloto</option>
 <option>Copiloto</option>
 <option>Comissário de bordo</option>
@@ -116,13 +136,18 @@ footer {
 <option>Administrador</option>
 </select>
 
-<button type="submit">ENVIAR INSCRIÇÃO</button>
+<button type="submit" id="enviar">
+ENVIAR INSCRIÇÃO
+</button>
+
+<p id="status"></p>
 
 </form>
 
 <p style="text-align:center;color:#5c0635">
 Prazo de avaliação: até 24 horas.
 </p>
+
 </main>
 
 <footer>
@@ -130,12 +155,62 @@ Qatar Airways PTFS © 2026
 </footer>
 
 <script>
-document.getElementById("inscricao")
-.addEventListener("submit", function(event) {
-event.preventDefault();
-alert("Inscrição preenchida! O envio oficial ainda precisa ser conectado ao sistema da administração.");
+
+// CONFIGURAÇÃO EMAILJS
+
+const PUBLIC_KEY = "uJ01nHIzxStYht-Xy";
+
+const SERVICE_ID = "service_c2w4o47";
+
+const TEMPLATE_ID = "template_uu52mys";
+
+emailjs.init({
+  publicKey: PUBLIC_KEY
 });
+
+document.getElementById("inscricao")
+.addEventListener("submit", async function(event) {
+
+event.preventDefault();
+
+const botao = document.getElementById("enviar");
+const status = document.getElementById("status");
+
+botao.disabled = true;
+botao.textContent = "ENVIANDO...";
+status.textContent = "Enviando sua inscrição...";
+
+try {
+
+await emailjs.sendForm(
+SERVICE_ID,
+TEMPLATE_ID,
+this
+);
+
+status.style.color = "green";
+status.textContent =
+"Inscrição enviada com sucesso! Aguarde a avaliação da Qatar Airways.";
+
+this.reset();
+
+} catch(error) {
+
+console.error(error);
+
+status.style.color = "red";
+status.textContent =
+"Erro ao enviar. Verifique a configuração do EmailJS.";
+
+}
+
+botao.disabled = false;
+botao.textContent = "ENVIAR INSCRIÇÃO";
+
+});
+
 </script>
 
 </body>
 </html>
+
