@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Qatar Airways PTFS</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f1f3;
+  color: #333;
+}
+
+header {
+  background: #5c0635;
+  color: white;
+  padding: 30px 15px;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0;
+  letter-spacing: 2px;
+}
+
+.banner {
+  background: #780044;
+  color: white;
+  text-align: center;
+  padding: 45px 15px;
+}
+
+main {
+  max-width: 600px;
+  margin: 25px auto;
+  padding: 25px;
+  background: white;
+  border-radius: 12px;
+}
+
+label {
+  display: block;
+  margin-top: 18px;
+  font-weight: bold;
+}
+
+input, textarea, select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  margin-top: 8px;
+  border: 1px solid #ccc;
+  border-radius: 7px;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 25px;
+  border: none;
+  border-radius: 7px;
+  background: #5c0635;
+  color: white;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+footer {
+  background: #5c0635;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>QATAR AIRWAYS</h1>
+<p>PTFS • ROBLOX</p>
+</header>
+
+<section class="banner">
+<h2>Faça parte da nossa companhia!</h2>
+<p>Inscrições abertas para novos tripulantes.</p>
+</section>
+
+<main>
+<h2>Formulário de inscrição</h2>
+
+<form id="inscricao">
+
+<label>Nome de usuário do Roblox</label>
+<input id="usuario" required>
+
+<label>Por que você quer entrar?</label>
+<textarea id="motivo" required></textarea>
+
+<label>O que você faria se fosse um ADM?</label>
+<textarea id="adm" required></textarea>
+
+<label>Escreva o que você quer fazer</label>
+<textarea id="planos" required></textarea>
+
+<label>Escolha seu cargo:</label>
+<select id="cargo" required>
+<option value="">Escolha seu cargo</option>
+<option>Piloto</option>
+<option>Copiloto</option>
+<option>Comissário de bordo</option>
+<option>Controlador de tráfego aéreo</option>
+<option>Administrador</option>
+</select>
+
+<button type="submit">ENVIAR INSCRIÇÃO</button>
+
+</form>
+
+<p style="text-align:center;color:#5c0635">
+Prazo de avaliação: até 24 horas.
+</p>
+</main>
+
+<footer>
+Qatar Airways PTFS © 2026
+</footer>
+
+<script>
+document.getElementById("inscricao")
+.addEventListener("submit", function(event) {
+event.preventDefault();
+alert("Inscrição preenchida! O envio oficial ainda precisa ser conectado ao sistema da administração.");
+});
+</script>
+
+</body>
+</html>
